@@ -56,10 +56,65 @@ body {
   z-index:1
 }
 .cover {
-  min-height:184mm;
+  display:grid;
+  grid-template-columns:1fr 1.08fr;
+  gap:15mm;
+  align-items:stretch
+}
+.cover-intro {
   display:flex;
   flex-direction:column;
-  justify-content:space-between
+  align-items:flex-start
+}
+.cover-intro .eyebrow {
+  border-top:3px solid var(--sage);
+  padding-top:4mm
+}
+.cover-index .eyebrow,.page-link {
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline
+}
+.cover-index .eyebrow {
+  border-bottom:2px solid var(--sage);
+  padding-bottom:2mm
+}
+.page-link {
+  color:var(--ink);
+  text-decoration:none;
+  font:10pt/6.55mm var(--body);
+  border-bottom:1px solid var(--line)
+}
+.page-link b {
+  font:600 9pt var(--mono);
+  color:var(--sage)
+}
+.page-link:hover,.page-link:last-child {
+  color:var(--sage);
+  font-weight:700
+}
+.cover-reminder {
+  margin-top:auto;
+  width:100%;
+  padding:6mm;
+  background:var(--sage);
+  color:white;
+  text-decoration:none;
+  font-size:11pt
+}
+.cover-reminder span {
+  font:600 8pt var(--mono);
+  text-transform:uppercase;
+  letter-spacing:.1em
+}
+.cover-reminder strong {
+  display:block;
+  font:700 17pt var(--display);
+  margin:2mm 0
+}
+.cover-reminder b {
+  color:#ffe4a3;
+  text-decoration:underline
 }
 .eyebrow {
   font:600 8pt var(--mono);
@@ -71,9 +126,9 @@ h1,h2,h3 {
   margin:0
 }
 h1 {
-  font:700 36pt/1 var(--display);
+  font:700 43pt/1 var(--display);
   letter-spacing:-.04em;
-  margin-top:8mm
+  margin-top:12mm
 }
 h1 span {
   color:var(--coral)
@@ -110,36 +165,26 @@ p {
   margin:7mm 0
 }
 .cover-note {
-  border-left:4px solid var(--coral);
-  padding:4mm 5mm;
-  max-width:180mm;
-  background:#fffdf8aa
+  border-left:3px solid var(--coral);
+  padding:1mm 5mm;
+  font-size:10pt;
+  margin:3mm 0 8mm
 }
 .cover-note strong {
   display:block;
-  margin-bottom:2mm
+  margin-bottom:3mm;
+  color:var(--sage)
 }
-.map {
-  display:grid;
-  grid-template-columns:1.1fr .9fr;
-  gap:4mm;
-  margin-top:8mm
+.cover-note b {
+  display:inline-block;
+  min-width:36mm
 }
-.map-card,.card {
+.card {
   background:var(--card);
   border:1px solid var(--line);
   border-radius:9px
 }
-.map-card {
-  padding:4mm
-}
-.map-card b {
-  display:block;
-  color:var(--sage);
-  font-size:11pt;
-  margin-bottom:2mm
-}
-.map-card small,.mini,.ru {
+.mini,.ru {
   color:var(--muted)
 }
 .page-break {
@@ -383,7 +428,7 @@ li {
   box-shadow:none
 }
 .cover {
-  min-height:0;
+  grid-template-columns:1fr;
   gap:18mm
 }
 .footer {
@@ -617,41 +662,64 @@ td {
 }
 
 }
+
+[data-topic="personal-patterns"] code b {
+  color:var(--sage);
+  text-decoration:underline;
+  text-underline-offset:2px
+}
+[data-topic="personal-patterns"] td {
+  padding:1.55mm 1mm
+}
 </style>
 </head>
 <body>
-<nav class="toc-nav" aria-label="Contents"><b>&#1054;&#1043;&#1051;&#1040;&#1042;&#1051;&#1045;&#1053;&#1048;&#1045;:</b> <a href="#s1">1. Каркас предложения</a><a href="#s2">2. To be &#183; вопросы &#183; отрицания</a><a href="#s3">3. W/H-вопросы</a><a href="#s4">4. Времена: найди сигнал</a><a href="#s5">5. Past Continuous</a><a href="#s6">6. Триггеры: слово → время</a><a href="#s7">7. Формы глагола</a><a href="#s8">8. Глагол + -ing</a><a href="#s9">9. Used to и модальные глаголы</a><a href="#s10">10. Артикли</a><a href="#s11">11. Количество и множественное число</a><a href="#s12">12. Пространство и время</a><a href="#s13">13. Глагол/прилагательное + предлог</a><a href="#s14">14. Сравнение</a><a href="#s15">15. Наречия</a><a href="#s16">16. Указатели, принадлежность, императивы</a><a href="#s17">17. Таблица времён: выбери форму</a><a href="#s18">18. Дерево выбора помощника</a><a href="#s19">19. Компактная грамматика</a></nav>
+<nav class="toc-nav" aria-label="Contents"><b>&#1054;&#1043;&#1051;&#1040;&#1042;&#1051;&#1045;&#1053;&#1048;&#1045;:</b> <a href="#s1">1. Каркас предложения</a><a href="#s2">2. To be &#183; вопросы &#183; отрицания</a><a href="#s3">3. W/H-вопросы</a><a href="#s4">4. Вопросы и краткие ответы</a><a href="#s5">5. Местоимения и принадлежность</a><a href="#s6">6. Времена: найди сигнал</a><a href="#s7">7. Past Continuous</a><a href="#s8">8. Триггеры: слово → время</a><a href="#s9">9. Формы глагола</a><a href="#s10">10. Глагол + -ing</a><a href="#s11">11. Глагол и дополнения</a><a href="#s12">12. Used to и модальные глаголы</a><a href="#s13">13. Возможность, обязанность и запрет</a><a href="#s14">14. Артикли</a><a href="#s15">15. Количество и множественное число</a><a href="#s16">16. Пространство и время</a><a href="#s17">17. Глагол/прилагательное + предлог</a><a href="#s18">18. Сравнение</a><a href="#s19">19. Наречия</a><a href="#s20">20. Указатели, принадлежность, императивы</a><a href="#s21">21. Таблица времён: выбери форму</a><a href="#s22">22. Дерево выбора помощника</a><a href="#s23">23. Компактная грамматика</a><a href="#s24">24. Что я постоянно забываю</a></nav>
 <section class="sheet" id="s0" data-order="0" data-slug="cover" data-title="Cover"><div class="content cover">
-<div>
-<div class="eyebrow">personal english field guide · A1 → A2</div>
-<h1>English<br>
-<span>patterns</span>
-</h1>
-<p class="lead">Шпаргалка по темам из уроков: не список правил, а система крючков — увидел сигнал, выбрал формулу, собрал фразу.</p>
+<div class="cover-intro">
+<div class="eyebrow">Личный конспект &nbsp; / &nbsp; A1 — A2</div>
+<h1>Английская<br><span>грамматика</span></h1>
+<p class="lead">Как собрать фразу, выбрать время и задать вопрос</p>
 <div class="cover-note">
-<strong>Главный алгоритм</strong>Сначала определи <b>кто/что</b> → <b>когда</b> → <b>один или несколько</b> → тип сказуемого → выбери форму: <code>be</code>, <code>do</code>, <code>have</code> или modal.
-<br><br>
-<strong>Личный фокус</strong>Рассказ о прошлом держи в <code>Past Simple</code>. Проверяй число: один → <code>is/was</code>, несколько → <code>are/were</code>.</div>
-<div class="map">
-<div class="map-card">
-<b>01 · Каркас фразы</b>
-<small>части речи · порядок слов · вопросы и отрицания</small>
+<strong>Одна мысль в трёх формах</strong>
+<p><b>She called.</b> Она позвонила.</p>
+<p><b>Did she call?</b> Она позвонила?</p>
+<p><b>She didn’t call.</b> Она не позвонила.</p>
 </div>
-<div class="map-card">
-<b>02 · Глагол</b>
-<small>времена · Past mode · формы · -ing/to · used to · модальные</small>
+<a class="cover-reminder" href="#s24">
+<span>Личная памятка &nbsp; / &nbsp; стр. 25</span>
+<strong>Что я постоянно забываю</strong>
+It depends <b>on</b> you. &nbsp; · &nbsp; We decided <b>to</b> stay.
+</a>
 </div>
-<div class="map-card">
-<b>03 · Опорные слова</b>
-<small>артикли · количество · there is/are · предлоги</small>
+<div class="cover-index">
+<div class="eyebrow">Темы <span>Стр.</span></div>
+<a class="page-link" href="#s1"><span>Каркас предложения</span><b>02</b></a>
+<a class="page-link" href="#s2"><span>To be &#183; вопросы &#183; отрицания</span><b>03</b></a>
+<a class="page-link" href="#s3"><span>W/H-вопросы</span><b>04</b></a>
+<a class="page-link" href="#s4"><span>Вопросы и краткие ответы</span><b>05</b></a>
+<a class="page-link" href="#s5"><span>Местоимения и принадлежность</span><b>06</b></a>
+<a class="page-link" href="#s6"><span>Времена: найди сигнал</span><b>07</b></a>
+<a class="page-link" href="#s7"><span>Past Continuous</span><b>08</b></a>
+<a class="page-link" href="#s8"><span>Триггеры: слово → время</span><b>09</b></a>
+<a class="page-link" href="#s9"><span>Формы глагола</span><b>10</b></a>
+<a class="page-link" href="#s10"><span>Глагол + -ing</span><b>11</b></a>
+<a class="page-link" href="#s11"><span>Глагол и дополнения</span><b>12</b></a>
+<a class="page-link" href="#s12"><span>Used to и модальные глаголы</span><b>13</b></a>
+<a class="page-link" href="#s13"><span>Возможность, обязанность и запрет</span><b>14</b></a>
+<a class="page-link" href="#s14"><span>Артикли</span><b>15</b></a>
+<a class="page-link" href="#s15"><span>Количество и множественное число</span><b>16</b></a>
+<a class="page-link" href="#s16"><span>Пространство и время</span><b>17</b></a>
+<a class="page-link" href="#s17"><span>Глагол/прилагательное + предлог</span><b>18</b></a>
+<a class="page-link" href="#s18"><span>Сравнение</span><b>19</b></a>
+<a class="page-link" href="#s19"><span>Наречия</span><b>20</b></a>
+<a class="page-link" href="#s20"><span>Указатели, принадлежность, императивы</span><b>21</b></a>
+<a class="page-link" href="#s21"><span>Таблица времён: выбери форму</span><b>22</b></a>
+<a class="page-link" href="#s22"><span>Дерево выбора помощника</span><b>23</b></a>
+<a class="page-link" href="#s23"><span>Компактная грамматика</span><b>24</b></a>
+<a class="page-link" href="#s24"><span>Что я постоянно забываю</span><b>25</b></a>
 </div>
-<div class="map-card">
-<b>04 · Описание и итоги</b>
-<small>сравнение · наречия · this/that · таблицы для повторения</small>
-</div>
-</div>
-</div>
-</div><div class="footer"><span>Grammar reference</span><span class="footer-page">01 / 20</span></div></section>
+</div><div class="footer"><span>Grammar reference</span><span class="footer-page">01 / 25</span></div></section>
 <section class="sheet page-break" id="s1" data-order="1" data-slug="sentence-frame" data-title="1. Каркас предложения"><div class="content">
 <div class="section-head">
 <h2>1. Каркас предложения</h2>
@@ -738,7 +806,7 @@ td {
 <strong>Ловушка:</strong> в русском можно без «есть». В английском нужен <code>is</code>.</div>
 </div>
 <div class="card">
-<h3 class="gold">Местоимения</h3>
+<h3 class="gold">Местоимения · полная таблица в § 5</h3>
 <table>
 <tr>
 <th>Subject</th>
@@ -777,7 +845,7 @@ td {
 <br>I am working.</div>
 </div>
 </div>
-</div><div class="footer"><span>Grammar reference</span><span class="footer-page">02 / 20</span></div></section>
+</div><div class="footer"><span>Grammar reference</span><span class="footer-page">02 / 25</span></div></section>
 <section class="sheet page-break dense-print" id="s2" data-order="2" data-slug="to-be" data-title="2. To be &#183; вопросы &#183; отрицания"><div class="content">
 <div class="section-head">
 <h2>2. To be · вопросы · отрицания</h2>
@@ -942,7 +1010,7 @@ td {
 </div>
 </div>
 </div>
-</div><div class="footer"><span>Grammar reference</span><span class="footer-page">03 / 20</span></div></section>
+</div><div class="footer"><span>Grammar reference</span><span class="footer-page">03 / 25</span></div></section>
 <section class="sheet page-break" id="s3" data-order="3" data-slug="wh-questions" data-title="3. W/H-вопросы"><div class="content">
 <div class="section-head">
 <h2>3. W/H-вопросы</h2>
@@ -962,7 +1030,7 @@ td {
 <div class="note"><strong>Выбор:</strong> <code>what</code> — ответов много; <code>which</code> — выбор из известных вариантов.</div>
 </div>
 <div class="card">
-<h3 class="purple">Порядок слов</h3>
+<h3 class="purple">Порядок слов · краткие ответы в § 4</h3>
 <div class="formula">W/H-word + auxiliary (be / do / have / modal) + subject + …?</div>
 <div class="ex"><code>Where are you?</code> · <code>What does she do?</code><br><code>What have you got?</code> · <code>Where can I sit?</code><br><code>How old is your car?</code> · <code>How far is it?</code> · <code>How often do you exercise?</code></div>
 <div class="note"><strong>Важно:</strong> если <code>who/what</code> само является подлежащим, <code>do/does/did</code> не нужно: <code>Who called?</code></div>
@@ -988,10 +1056,121 @@ td {
 <div class="note"><code>Where should I go?</code> — Куда мне идти?<br><code>I don’t know where to go.</code> — Я не знаю, куда идти.</div>
 </div>
 </div>
-</div><div class="footer"><span>Grammar reference</span><span class="footer-page">04 / 20</span></div></section>
-<section class="sheet page-break dense-print" id="s4" data-order="4" data-slug="tenses" data-title="4. Времена: найди сигнал"><div class="content">
+</div><div class="footer"><span>Grammar reference</span><span class="footer-page">04 / 25</span></div></section>
+<section class="sheet page-break" id="s4" data-order="4" data-slug="questions-answers" data-title="4. Вопросы и краткие ответы"><div class="content">
 <div class="section-head">
-<h2>4. Времена: найди сигнал</h2>
+<h2>4. Вопросы и краткие ответы</h2>
+<p>Сравни вопрос и ответ. Какой глагол повторяется?</p>
+</div>
+<div class="grid two">
+<article class="card" data-topic="who-subject-object">
+<h3 class="blue">Кто звонил? Или кому звонили?</h3>
+<div class="formula">Anna called Ben. — Анна позвонила Бену.</div>
+<table>
+<tr><td><code>Who called Ben?</code></td><td>Кто позвонил Бену? → Анна.</td></tr>
+<tr><td><code>Who did Anna call?</code></td><td>Кому позвонила Анна? → Бену.</td></tr>
+<tr><td><code>Who helps you?</code></td><td>Кто тебе помогает?</td></tr>
+<tr><td><code>Who do you help?</code></td><td>Кому ты помогаешь?</td></tr>
+</table>
+<div class="note">Когда спрашиваем, кто выполнил действие, <code>who</code> заменяет подлежащее. Вопрос о том, кому звонила Анна, строим с <code>did + Anna + call</code>.</div>
+</article>
+<article class="card" data-topic="how-measures">
+<h3 class="blue">Как долго, как далеко, как часто?</h3>
+<div class="formula">How long / far / often + помощник + кто + …?</div>
+<table>
+<tr><td><code>How long did you wait?</code><br>Как долго ты ждал?</td><td>Ten minutes.<br>Десять минут.</td></tr>
+<tr><td><code>How far is the park?</code><br>Как далеко парк?</td><td>Two kilometres.<br>Два километра.</td></tr>
+<tr><td><code>How often do you swim?</code><br>Как часто ты плаваешь?</td><td>Twice a week.<br>Дважды в неделю.</td></tr>
+</table>
+<div class="note"><strong>Сравни</strong> · <code>for an hour</code> — в течение часа (длительность), <code>every hour</code> — каждый час (частота).</div>
+</article>
+<article class="card" data-topic="short-answers">
+<h3 class="blue">Краткие ответы «да» и «нет»</h3>
+<div class="formula">Yes, I do. / No, I don’t.</div>
+<table>
+<tr><th>Вопрос</th><th>Да</th><th>Нет</th></tr>
+<tr><td>Are you ready? — Ты готов?</td><td>Yes, I am.</td><td>No, I’m not.</td></tr>
+<tr><td>Does she work? — Она работает?</td><td>Yes, she does.</td><td>No, she doesn’t.</td></tr>
+<tr><td>Did you go? — Ты ходил?</td><td>Yes, I did.</td><td>No, I didn’t.</td></tr>
+<tr><td>Can he swim? — Он умеет плавать?</td><td>Yes, he can.</td><td>No, he can’t.</td></tr>
+</table>
+<div class="note">Повтори <code>be</code>, модальный или вспомогательный глагол. Учитывай, кто отвечает. На <code>Are you ready?</code> отвечай <code>Yes, I am.</code>, не <s>Yes, I’m.</s></div>
+</article>
+<article class="card" data-topic="short-answers-tense">
+<h3 class="blue">Как выбрать помощника</h3>
+<div class="formula">Do you …? → I do. · Have you …? → I have.</div>
+<table>
+<tr><td><code>Do you have time?</code><br>У тебя есть время?</td><td>Yes, I do.<br>Да, есть.</td></tr>
+<tr><td><code>Have you got time?</code><br>У тебя есть время?</td><td>Yes, I have.<br>Да, есть.</td></tr>
+<tr><td><code>Have they finished?</code><br>Они закончили?</td><td>No, they haven’t.<br>Нет, ещё не закончили.</td></tr>
+<tr><td><code>Will you come?</code><br>Ты придёшь?</td><td>Yes, I will.<br>Да, приду.</td></tr>
+</table>
+<div class="note">Вопрос с <code>where</code>, <code>when</code> или <code>who</code> требует конкретного ответа. <code>Who called? — Anna did.</code> — Кто звонил? Анна.</div>
+</article>
+</div>
+</div><div class="footer"><span>Grammar reference</span><span class="footer-page">05 / 25</span></div></section>
+<section class="sheet page-break" id="s5" data-order="5" data-slug="pronouns" data-title="5. Местоимения и принадлежность"><div class="content">
+<div class="section-head">
+<h2>5. Местоимения и принадлежность</h2>
+<p>Найди нужную строку и выбери роль слова в предложении.</p>
+</div>
+<div class="grid two">
+<article class="card" data-topic="personal-pronouns">
+<h3 class="blue">Кто? Кого? Чей?</h3>
+<div class="formula">I see him. — Я вижу его. · It’s his. — Это его.</div>
+<table>
+<tr><th>Кто?</th><th>Кого? Кому?</th><th>Чей? + предмет</th><th>Чей? отдельно</th></tr>
+<tr><td>I</td><td>me</td><td>my</td><td>mine</td></tr>
+<tr><td>you</td><td>you</td><td>your</td><td>yours</td></tr>
+<tr><td>he</td><td>him</td><td>his</td><td>his</td></tr>
+<tr><td>she</td><td>her</td><td>her</td><td>hers</td></tr>
+<tr><td>it</td><td>it</td><td>its</td><td>—</td></tr>
+<tr><td>we</td><td>us</td><td>our</td><td>ours</td></tr>
+<tr><td>they</td><td>them</td><td>their</td><td>theirs</td></tr>
+</table>
+<div class="note"><code>you</code> — ты или вы. В последнем столбце слово заменяет сочетание с существительным. Для <code>it</code> такую форму обычно не употребляют.</div>
+</article>
+<article class="card" data-topic="possessive-choice">
+<h3 class="blue">My book или mine?</h3>
+<div class="formula">my + предмет · mine = my + предмет</div>
+<table>
+<tr><td><code>She knows me.</code></td><td>Она меня знает.</td></tr>
+<tr><td><code>This is for her.</code></td><td>Это для неё.</td></tr>
+<tr><td><code>This is my book.</code></td><td>Это моя книга.</td></tr>
+<tr><td><code>This book is mine.</code></td><td>Эта книга моя.</td></tr>
+<tr><td><code>Is this pen yours?</code></td><td>Эта ручка твоя?</td></tr>
+<tr><td><code>That house is ours.</code></td><td>Тот дом наш.</td></tr>
+</table>
+<div class="note">После предлога ставь <code>me / him / her / us / them</code>. Перед названием предмета — <code>my book</code>, не <s>mine book</s>. В <code>yours</code> и <code>hers</code> апострофа нет.</div>
+</article>
+<article class="card" data-topic="indefinite-pronouns">
+<h3 class="blue">Кто-то, что-то или никто?</h3>
+<div class="formula">some- → обычно утверждение · any- → вопрос или отрицание<br>no- → отрицание уже в самом слове</div>
+<table>
+<tr><th>Люди</th><th>Предметы и события</th></tr>
+<tr><td>someone / somebody — кто-то</td><td>something — что-то</td></tr>
+<tr><td>anyone / anybody — кто-нибудь</td><td>anything — что-нибудь</td></tr>
+<tr><td>no one / nobody — никто</td><td>nothing — ничто</td></tr>
+</table>
+<div class="note"><code>Someone called.</code> — Кто-то звонил.<br><code>Did anyone call?</code> — Кто-нибудь звонил?<br><code>I didn’t hear anything.</code> = <code>I heard nothing.</code> — Я ничего не слышал. В стандартной речи достаточно одного отрицания.</div>
+</article>
+<article class="card" data-topic="every-each">
+<h3 class="blue">Каждый и все</h3>
+<div class="formula">every / each + ед. число · everyone + is / V-s</div>
+<table>
+<tr><td><code>Every student has a book.</code></td><td>У каждого студента есть книга.</td></tr>
+<tr><td><code>Each student has a number.</code></td><td>У каждого студента свой номер.</td></tr>
+<tr><td><code>Each of us has a key.</code></td><td>У каждого из нас есть ключ.</td></tr>
+<tr><td><code>Everyone is ready.</code></td><td>Все готовы.</td></tr>
+<tr><td><code>Nobody knows.</code></td><td>Никто не знает.</td></tr>
+</table>
+<div class="note"><code>Every</code> охватывает всю группу, <code>each</code> выделяет каждого по отдельности. После <code>everyone</code> ставь <code>is</code>, не <s>are</s>.</div>
+</article>
+</div>
+</div><div class="footer"><span>Grammar reference</span><span class="footer-page">06 / 25</span></div></section>
+<section class="sheet page-break dense-print" id="s6" data-order="6" data-slug="tenses" data-title="6. Времена: найди сигнал"><div class="content">
+<div class="section-head">
+<h2>6. Времена: найди сигнал</h2>
 <p>Сначала спроси: привычка, процесс, факт или результат?</p>
 </div>
 <div class="card">
@@ -1069,7 +1248,7 @@ td {
 <span class="ru">Временно, сейчас.</span>
 </div>
 <div class="note">
-<strong>Паттерн из домашнего:</strong> <code>usually</code> → Simple, <code>today/now</code> → Continuous, <code>tomorrow</code> + договорённость → тоже Continuous. Полный список триггеров — раздел 6.</div>
+<strong>Паттерн из домашнего:</strong> <code>usually</code> → Simple, <code>today/now</code> → Continuous, <code>tomorrow</code> + договорённость → тоже Continuous. Полный список триггеров — раздел 8.</div>
 </div>
 <div class="card">
 <h3 class="blue">Past Simple vs Present Perfect</h3>
@@ -1101,10 +1280,10 @@ td {
 </div>
 </div>
 </div>
-</div><div class="footer"><span>Grammar reference</span><span class="footer-page">05 / 20</span></div></section>
-<section class="sheet page-break" id="s5" data-order="5" data-slug="past-continuous" data-title="5. Past Continuous"><div class="content">
+</div><div class="footer"><span>Grammar reference</span><span class="footer-page">07 / 25</span></div></section>
+<section class="sheet page-break" id="s7" data-order="7" data-slug="past-continuous" data-title="7. Past Continuous"><div class="content">
 <div class="section-head">
-<h2>5. Past Continuous</h2>
+<h2>7. Past Continuous</h2>
 <p>Процесс в прошлом: что происходило в тот момент, на фоне чего случилось событие.</p>
 </div>
 <div class="grid two">
@@ -1143,10 +1322,10 @@ td {
 <div class="note"><strong>Сравни:</strong> <code>When Jim arrived, we were watching TV.</code> — начали смотреть до его прихода. <code>When Jim arrived, we watched TV.</code> — начали после.<br>
 <strong>Ловушка:</strong> после <code>while</code> не ставим Past Simple: <code>I saw Greta while I was waiting.</code>, не <s>I was waiting while I saw Greta.</s> Запятая нужна, если <code>when/while</code> стоит в начале.</div>
 </div>
-</div><div class="footer"><span>Grammar reference</span><span class="footer-page">06 / 20</span></div></section>
-<section class="sheet page-break" id="s6" data-order="6" data-slug="tense-signals" data-title="6. Триггеры: слово → время"><div class="content">
+</div><div class="footer"><span>Grammar reference</span><span class="footer-page">08 / 25</span></div></section>
+<section class="sheet page-break" id="s8" data-order="8" data-slug="tense-signals" data-title="8. Триггеры: слово → время"><div class="content">
 <div class="section-head">
-<h2>6. Триггеры: слово → время</h2>
+<h2>8. Триггеры: слово → время</h2>
 <p>Сигнал подсказывает форму, но решает смысл: привычка, процесс или результат?</p>
 </div>
 <div class="card">
@@ -1263,10 +1442,10 @@ td {
 </div>
 </div>
 </div>
-</div><div class="footer"><span>Grammar reference</span><span class="footer-page">07 / 20</span></div></section>
-<section class="sheet page-break" id="s7" data-order="7" data-slug="verb-forms" data-title="7. Формы глагола"><div class="content">
+</div><div class="footer"><span>Grammar reference</span><span class="footer-page">09 / 25</span></div></section>
+<section class="sheet page-break" id="s9" data-order="9" data-slug="verb-forms" data-title="9. Формы глагола"><div class="content">
 <div class="section-head">
-<h2>7. Формы глагола</h2>
+<h2>9. Формы глагола</h2>
 <p>Форма меняется только там, где этого требует формула.</p>
 </div>
 <div class="grid two">
@@ -1413,13 +1592,13 @@ td {
 </tr>
 </table>
 <div class="note">
-<strong>Ловушки:</strong> не <s>want learn</s>, не <s>can to swim</s>, не <s>wants that the family stays</s>. Глаголы чувств + <code>-ing</code> и <code>would like</code> — раздел 8.
+<strong>Ловушки:</strong> не <s>want learn</s>, не <s>can to swim</s>, не <s>wants that the family stays</s>. Глаголы чувств + <code>-ing</code> и <code>would like</code> — раздел 10.
 </div>
 </div>
-</div><div class="footer"><span>Grammar reference</span><span class="footer-page">08 / 20</span></div></section>
-<section class="sheet page-break" id="s8" data-order="8" data-slug="verb-ing" data-title="8. Глагол + -ing"><div class="content">
+</div><div class="footer"><span>Grammar reference</span><span class="footer-page">10 / 25</span></div></section>
+<section class="sheet page-break" id="s10" data-order="10" data-slug="verb-ing" data-title="10. Глагол + -ing"><div class="content">
 <div class="section-head">
-<h2>8. Глагол + -ing</h2>
+<h2>10. Глагол + -ing</h2>
 <p>После первого глагола выбираем <code>V-ing</code> или <code>to + V1</code>.</p>
 </div>
 <div class="grid two">
@@ -1494,10 +1673,62 @@ td {
 <strong>Сравни:</strong> <code>beGIN → beginning</code> — ударение в конце, удваиваем; <code>OFfer → offering</code> — нет. Не <s>swiming</s>, не <s>makeing</s>.</div>
 </div>
 </div>
-</div><div class="footer"><span>Grammar reference</span><span class="footer-page">09 / 20</span></div></section>
-<section class="sheet page-break" id="s9" data-order="9" data-slug="used-to-modals" data-title="9. Used to и модальные глаголы"><div class="content">
+</div><div class="footer"><span>Grammar reference</span><span class="footer-page">11 / 25</span></div></section>
+<section class="sheet page-break" id="s11" data-order="11" data-slug="verb-patterns" data-title="11. Глагол и дополнения"><div class="content">
 <div class="section-head">
-<h2>9. Used to и модальные глаголы</h2>
+<h2>11. Глагол и дополнения</h2>
+<p>Кому? Что? Зачем? Найди свою модель по смыслу.</p>
+</div>
+<div class="grid two">
+<article class="card" data-topic="two-objects">
+<h3 class="blue">Передать что-то кому-то</h3>
+<div class="formula">give / send / show + кому + что</div>
+<table>
+<tr><td><code>Give me the key.</code></td><td>Дай мне ключ.</td></tr>
+<tr><td><code>Send her a photo.</code></td><td>Отправь ей фото.</td></tr>
+<tr><td><code>Show us the room.</code></td><td>Покажи нам комнату.</td></tr>
+<tr><td><code>He gave Anna a book.</code></td><td>Он дал Анне книгу.</td></tr>
+</table>
+<div class="note">Если сначала называешь человека, предлог не нужен. <code>Give me the key.</code> Ошибка — <s>Give to me the key.</s></div>
+</article>
+<article class="card" data-topic="recipient-after-object">
+<h3 class="blue">Сначала предмет, потом получатель</h3>
+<div class="formula">give / send / show + что + to + кому</div>
+<table>
+<tr><td><code>Give the key to me.</code></td><td>Дай ключ мне.</td></tr>
+<tr><td><code>Send a photo to her.</code></td><td>Отправь фото ей.</td></tr>
+<tr><td><code>Show the room to us.</code></td><td>Покажи комнату нам.</td></tr>
+<tr><td><code>Give it to him.</code></td><td>Дай это ему.</td></tr>
+</table>
+<div class="note">Если предмет заменили на <code>it</code>, самый простой вариант — <code>Give it to me.</code> С <code>buy</code> используй <code>for</code> — <code>I bought it for you.</code> Я купил это для тебя.</div>
+</article>
+<article class="card" data-topic="purpose-infinitive">
+<h3 class="blue">Зачем я это сделал?</h3>
+<div class="formula">действие + to + V1 = чтобы сделать</div>
+<table>
+<tr><td><code>I called to ask a question.</code></td><td>Я позвонил, чтобы задать вопрос.</td></tr>
+<tr><td><code>We stopped to rest.</code></td><td>Мы остановились, чтобы отдохнуть.</td></tr>
+<tr><td><code>She went out to buy milk.</code></td><td>Она вышла за молоком.</td></tr>
+<tr><td><code>I use this app to learn English.</code></td><td>Я учу английский с помощью этого приложения.</td></tr>
+</table>
+<div class="note">Задай вопрос <code>Why did you call?</code> — Зачем ты позвонил? Ответ — <code>To ask a question.</code> Не добавляй <s>for to ask</s>.</div>
+</article>
+<article class="card" data-topic="verb-to-or-person">
+<h3 class="blue">Кто будет действовать?</h3>
+<div class="formula">want / need + (кого) + to + V1</div>
+<table>
+<tr><td><code>I need to call.</code></td><td>Мне нужно позвонить.</td></tr>
+<tr><td><code>I need you to call.</code></td><td>Мне нужно, чтобы ты позвонил.</td></tr>
+<tr><td><code>She told me to wait.</code></td><td>Она велела мне подождать.</td></tr>
+<tr><td><code>We decided to stay.</code></td><td>Мы решили остаться.</td></tr>
+</table>
+<div class="note">В <code>I need you to call</code> звонить будешь ты. В <code>We decided to stay</code> решение приняли мы сами. Не ставь человека между <code>decide</code> и <code>to</code> в этой модели.</div>
+</article>
+</div>
+</div><div class="footer"><span>Grammar reference</span><span class="footer-page">12 / 25</span></div></section>
+<section class="sheet page-break" id="s12" data-order="12" data-slug="used-to-modals" data-title="12. Used to и модальные глаголы"><div class="content">
+<div class="section-head">
+<h2>12. Used to и модальные глаголы</h2>
 <p>Три конструкции <code>used to</code>, модальные глаголы и как предложить помощь.</p>
 </div>
 <div class="grid two">
@@ -1558,7 +1789,7 @@ td {
 <strong>После did:</strong> <code>use to</code>, не <s>used to</s>.</div>
 </div>
 <div class="card">
-<h3 class="purple">Модальные глаголы</h3>
+<h3 class="purple">Модальные глаголы · подробнее в § 13</h3>
 <table>
 <tr>
 <td>
@@ -1605,10 +1836,62 @@ td {
 <strong>Нет:</strong> <code>I'm fine, thank you.</code> · <code>It's OK, thanks.</code> · <code>Thanks, but I'm OK.</code><br>
 <strong>Ловушки:</strong> не <s>Do you want that I help?</s> → <code>Do you want me to help?</code>; не <s>I will to help</s>, не <s>Let me to do</s>; <code>kind of you</code>, не <s>kind for you</s>.</div>
 </div>
-</div><div class="footer"><span>Grammar reference</span><span class="footer-page">10 / 20</span></div></section>
-<section class="sheet page-break" id="s10" data-order="10" data-slug="articles" data-title="10. Артикли"><div class="content">
+</div><div class="footer"><span>Grammar reference</span><span class="footer-page">13 / 25</span></div></section>
+<section class="sheet page-break" id="s13" data-order="13" data-slug="ability-obligation" data-title="13. Возможность, обязанность и запрет"><div class="content">
 <div class="section-head">
-<h2>10. Артикли</h2>
+<h2>13. Возможность, обязанность и запрет</h2>
+<p>Не могу, нельзя или можно не делать?</p>
+</div>
+<div class="grid two">
+<article class="card" data-topic="ability-time">
+<h3 class="blue">Могу, мог, смогу</h3>
+<div class="formula">can / could + V1 · will be able to + V1</div>
+<table>
+<tr><td><code>I can swim.</code></td><td>Я умею плавать.</td></tr>
+<tr><td><code>I could swim at six.</code></td><td>В шесть лет я уже умел плавать.</td></tr>
+<tr><td><code>I couldn’t sleep.</code></td><td>Я не мог уснуть.</td></tr>
+<tr><td><code>I’ll be able to help tomorrow.</code></td><td>Я смогу помочь завтра.</td></tr>
+</table>
+<div class="note">Для умения в прошлом подходит <code>could</code>. Для одного успешного случая часто говорят <code>I was able to open it.</code> — Мне удалось это открыть.</div>
+</article>
+<article class="card" data-topic="able-to-forms">
+<h3 class="blue">Как меняется be able to</h3>
+<div class="formula">am / is / are / was / were + able to + V1</div>
+<table>
+<tr><td><code>She is able to walk.</code></td><td>Она может ходить.</td></tr>
+<tr><td><code>Were you able to come?</code></td><td>Тебе удалось прийти?</td></tr>
+<tr><td><code>Will you be able to come?</code></td><td>Ты сможешь прийти?</td></tr>
+<tr><td><code>I won’t be able to come.</code></td><td>Я не смогу прийти.</td></tr>
+</table>
+<div class="note">После <code>will</code> ставь <code>be able to</code>, не <s>will can</s>. О договорённости на завтра можно сказать и проще — <code>I can come tomorrow.</code> Я могу прийти завтра.</div>
+</article>
+<article class="card" data-topic="obligation-time">
+<h3 class="blue">Нужно, пришлось, придётся</h3>
+<div class="formula">must + V1 · have / has / had / will have + to + V1</div>
+<table>
+<tr><td><code>I must go.</code></td><td>Мне нужно идти.</td></tr>
+<tr><td><code>She has to work.</code></td><td>Ей надо работать.</td></tr>
+<tr><td><code>We had to wait.</code></td><td>Нам пришлось ждать.</td></tr>
+<tr><td><code>I’ll have to leave early.</code></td><td>Мне придётся уйти рано.</td></tr>
+</table>
+<div class="note"><code>Does she have to work?</code> — Ей надо работать?<br>После <code>does</code> ставь <code>have</code>, не <s>has</s>. После <code>must</code> сразу идёт глагол без <code>to</code>.</div>
+</article>
+<article class="card" data-topic="prohibition-choice">
+<h3 class="blue">Запрет или свободный выбор?</h3>
+<div class="formula">mustn’t = нельзя · don’t have to = необязательно</div>
+<table>
+<tr><td><code>You mustn’t wait here.</code></td><td>Здесь ждать нельзя.</td></tr>
+<tr><td><code>You don’t have to wait here.</code></td><td>Тебе необязательно ждать здесь.</td></tr>
+<tr><td><code>She doesn’t have to pay.</code></td><td>Ей не нужно платить.</td></tr>
+<tr><td><code>We didn’t have to wait.</code></td><td>Нам не пришлось ждать.</td></tr>
+</table>
+<div class="note"><strong>Можно ли остаться?</strong> Если слышишь <code>You mustn’t stay</code>, оставаться запрещено. Если <code>You don’t have to stay</code>, решаешь сам.</div>
+</article>
+</div>
+</div><div class="footer"><span>Grammar reference</span><span class="footer-page">14 / 25</span></div></section>
+<section class="sheet page-break" id="s14" data-order="14" data-slug="articles" data-title="14. Артикли"><div class="content">
+<div class="section-head">
+<h2>14. Артикли</h2>
 <p>Артикль показывает, как собеседник видит предмет: один, конкретный или вообще.</p>
 </div>
 <div class="grid two">
@@ -1671,10 +1954,10 @@ td {
 <div class="note"><strong>Проверка:</strong> идёшь туда за тем, для чего место создано (учиться, лечиться, молиться)? → без артикля. Просто пришёл в здание? → <code>the</code>.</div>
 </div>
 </div>
-</div><div class="footer"><span>Grammar reference</span><span class="footer-page">11 / 20</span></div></section>
-<section class="sheet page-break" id="s11" data-order="11" data-slug="quantity" data-title="11. Количество и множественное число"><div class="content">
+</div><div class="footer"><span>Grammar reference</span><span class="footer-page">15 / 25</span></div></section>
+<section class="sheet page-break" id="s15" data-order="15" data-slug="quantity" data-title="15. Количество и множественное число"><div class="content">
 <div class="section-head">
-<h2>11. Количество и множественное число</h2>
+<h2>15. Количество и множественное число</h2>
 <p>Сначала реши: можно посчитать поштучно или нет?</p>
 </div>
 <div class="grid two">
@@ -1724,8 +2007,11 @@ td {
 </td>
 </tr>
 </table>
-<div class="note">
-<strong>Проверка:</strong> можно посчитать поштучно? → <code>many</code>. Вещество или масса? → <code>much</code>.</div>
+<div class="note" data-topic="few-little">
+<strong>Мало или немного?</strong> Без <code>a</code> подчёркиваем нехватку, с <code>a</code> — что кое-что есть.<br>
+<code>few friends</code> — мало друзей · <code>a few friends</code> — несколько друзей<br>
+<code>little time</code> — мало времени · <code>a little time</code> — немного времени<br>
+Можно посчитать → <code>few</code>. Нельзя посчитать → <code>little</code>.</div>
 </div>
 <div class="card">
 <h3 class="purple">Countable / uncountable</h3>
@@ -1776,10 +2062,10 @@ td {
 <strong>Из конкретной группы</strong> — <code>most of the students</code>, <code>some of my friends</code>. Ошибка — <s>most of students</s>.</div>
 </div>
 </div>
-</div><div class="footer"><span>Grammar reference</span><span class="footer-page">12 / 20</span></div></section>
-<section class="sheet page-break" id="s12" data-order="12" data-slug="prepositions" data-title="12. Пространство и время"><div class="content">
+</div><div class="footer"><span>Grammar reference</span><span class="footer-page">16 / 25</span></div></section>
+<section class="sheet page-break" id="s16" data-order="16" data-slug="prepositions" data-title="16. Пространство и время"><div class="content">
 <div class="section-head">
-<h2>12. Пространство и время</h2>
+<h2>16. Пространство и время</h2>
 <p>Выбирай масштаб: точка → день → период.</p>
 </div>
 <div class="grid two">
@@ -1790,7 +2076,7 @@ td {
 <td>
 <code>at</code>
 </td>
-<td>точка: <code>at 7 pm</code>, <code>at night</code>, <code>at home</code>
+<td>точка: <code>at 7 pm</code>, <code>at night</code>
 </td>
 </tr>
 <tr>
@@ -1850,6 +2136,13 @@ td {
 <div class="mini">OFF: был на транспорте/поверхности. OUT OF: был внутри.</div>
 </div>
 <div class="card">
+<h3 class="blue" data-topic="place-at-on-in">Где? At · on · in</h3>
+<table>
+<tr><td><code>at</code> — место, точка</td><td><code>She’s at school.</code> — Она в школе.</td></tr>
+<tr><td><code>on</code> — поверхность</td><td><code>It’s on the table.</code> — Это на столе.</td></tr>
+<tr><td><code>in</code> — внутри</td><td><code>He’s in the room.</code> — Он в комнате.</td></tr>
+</table>
+<div class="note"><code>at home</code> — дома · <code>in the house</code> — внутри дома.</div>
 <h3 class="purple">Движение: предлог или наречие?</h3>
 <div class="formula purple">предлог + object: <code>go into the room</code><br>наречие без object: <code>go in</code></div>
 <table>
@@ -1898,10 +2191,10 @@ td {
 </div>
 </div>
 </div>
-</div><div class="footer"><span>Grammar reference</span><span class="footer-page">13 / 20</span></div></section>
-<section class="sheet page-break" id="s13" data-order="13" data-slug="verb-preposition-patterns" data-title="13. Глагол/прилагательное + предлог"><div class="content">
+</div><div class="footer"><span>Grammar reference</span><span class="footer-page">17 / 25</span></div></section>
+<section class="sheet page-break" id="s17" data-order="17" data-slug="verb-preposition-patterns" data-title="17. Глагол/прилагательное + предлог"><div class="content">
 <div class="section-head">
-<h2>13. Глагол/прилагательное + предлог</h2>
+<h2>17. Глагол/прилагательное + предлог</h2>
 <p>Запоминай устойчивую модель вместе с предлогом и объектом.</p>
 </div>
 <div class="grid two">
@@ -1945,10 +2238,10 @@ td {
 <tr><td><strong>Решили что сделать?</strong><br><code>decide to + V1</code></td><td><code>It started to rain, so we decided to stay home.</code> — Пошёл дождь, и мы решили остаться дома.<br>Прошедшее время уже в <code>decided</code>, поэтому <code>to stay</code>, не <s>to stayed</s>.</td></tr>
 </table>
 </div>
-</div><div class="footer"><span>Grammar reference</span><span class="footer-page">14 / 20</span></div></section>
-<section class="sheet page-break" id="s14" data-order="14" data-slug="comparison" data-title="14. Сравнение"><div class="content">
+</div><div class="footer"><span>Grammar reference</span><span class="footer-page">18 / 25</span></div></section>
+<section class="sheet page-break" id="s18" data-order="18" data-slug="comparison" data-title="18. Сравнение"><div class="content">
 <div class="section-head">
-<h2>14. Сравнение</h2>
+<h2>18. Сравнение</h2>
 <p>Двое → comparative · максимум в группе → superlative · одинаково → as ... as.</p>
 </div>
 <div class="grid two">
@@ -2027,10 +2320,19 @@ td {
 </div>
 </div>
 </div>
-</div><div class="footer"><span>Grammar reference</span><span class="footer-page">15 / 20</span></div></section>
-<section class="sheet page-break dense-print" id="s15" data-order="15" data-slug="adverbs" data-title="15. Наречия"><div class="content">
+<article class="card" data-topic="too-enough">
+<h3 class="blue">Слишком или достаточно?</h3>
+<div class="formula">too + признак · признак + enough · enough + существительное</div>
+<table>
+<tr><td><code>It’s too expensive to buy.</code></td><td>Это слишком дорого для покупки.</td><td><code>too</code> — больше, чем нужно</td></tr>
+<tr><td><code>It’s good enough.</code></td><td>Это достаточно хорошо.</td><td><code>enough</code> после признака, не <s>enough good</s></td></tr>
+<tr><td><code>We have enough time.</code></td><td>У нас достаточно времени.</td><td><code>enough</code> перед существительным</td></tr>
+</table>
+</article>
+</div><div class="footer"><span>Grammar reference</span><span class="footer-page">19 / 25</span></div></section>
+<section class="sheet page-break dense-print" id="s19" data-order="19" data-slug="adverbs" data-title="19. Наречия"><div class="content">
 <div class="section-head">
-<h2>15. Наречия</h2>
+<h2>19. Наречия</h2>
 <p><b>How often?</b> — наречия частотности · <b>How?</b> — наречия образа действия.</p>
 </div>
 <div class="grid two">
@@ -2193,10 +2495,10 @@ td {
 <b>Проверка:</b> если слово описывает действие, попробуй задать вопрос <code>How?</code> и выбрать adverb.</div>
 </div>
 </div>
-</div><div class="footer"><span>Grammar reference</span><span class="footer-page">16 / 20</span></div></section>
-<section class="sheet page-break" id="s16" data-order="16" data-slug="additional-grammar" data-title="16. Указатели, принадлежность, императивы"><div class="content">
+</div><div class="footer"><span>Grammar reference</span><span class="footer-page">20 / 25</span></div></section>
+<section class="sheet page-break" id="s20" data-order="20" data-slug="additional-grammar" data-title="20. Указатели, принадлежность, императивы"><div class="content">
 <div class="section-head">
-<h2>16. Указатели, принадлежность, императивы</h2>
+<h2>20. Указатели, принадлежность, императивы</h2>
 <p>Короткие правила и примеры для повседневной речи.</p>
 </div>
 <div class="grid two">
@@ -2275,11 +2577,11 @@ td {
 </table>
 </div>
 </div>
-</div><div class="footer"><span>Grammar reference</span><span class="footer-page">17 / 20</span></div></section>
-<section class="sheet page-break" id="s17" data-order="17" data-slug="tenses-table" data-title="17. Таблица времён: выбери форму"><div class="content">
+</div><div class="footer"><span>Grammar reference</span><span class="footer-page">21 / 25</span></div></section>
+<section class="sheet page-break" id="s21" data-order="21" data-slug="tenses-table" data-title="21. Таблица времён: выбери форму"><div class="content">
 <div class="section-head">
-<h2>17. Таблица времён: выбери форму</h2>
-<p>Смотри не на перевод, а на сигнал и помощника.</p>
+<h2>21. Таблица времён: выбери форму</h2>
+<p>Вверху — формы, внизу — примеры с переводом.</p>
 </div>
 <div class="card">
 <table>
@@ -2289,6 +2591,7 @@ td {
 <th>Отрицание</th>
 <th>Вопрос</th>
 <th>Сигнал</th>
+<th>Краткий ответ</th>
 </tr>
 <tr>
 <td>
@@ -2304,6 +2607,7 @@ td {
 <code>Do you work?</code>
 </td>
 <td>usually, every day, факт</td>
+<td><code>Yes, I do.</code></td>
 </tr>
 <tr>
 <td>
@@ -2319,6 +2623,7 @@ td {
 <code>Are you working?</code>
 </td>
 <td>now, today, временно</td>
+<td><code>Yes, I am.</code></td>
 </tr>
 <tr>
 <td>
@@ -2334,6 +2639,7 @@ td {
 <code>Did you work?</code>
 </td>
 <td>yesterday, last, ago</td>
+<td><code>Yes, I did.</code></td>
 </tr>
 <tr>
 <td>
@@ -2349,6 +2655,7 @@ td {
 <code>Were you working?</code>
 </td>
 <td>while, at 8 pm yesterday, процесс в прошлом</td>
+<td><code>Yes, I was.</code></td>
 </tr>
 <tr>
 <td>
@@ -2364,6 +2671,7 @@ td {
 <code>Have you worked?</code>
 </td>
 <td>ever, never, yet, результат</td>
+<td><code>Yes, I have.</code></td>
 </tr>
 <tr>
 <td>
@@ -2379,6 +2687,7 @@ td {
 <code>Will you work?</code>
 </td>
 <td>решение сейчас, прогноз</td>
+<td><code>Yes, I will.</code></td>
 </tr>
 <tr>
 <td>
@@ -2394,16 +2703,31 @@ td {
 <code>Are you going to work?</code>
 </td>
 <td>план, намерение, видимые признаки</td>
+<td><code>Yes, I am.</code></td>
 </tr>
 </table>
 <div class="note">
 <strong>Три проверки:</strong> есть точное время прошлого? → Past Simple. Важен результат сейчас? → Present Perfect. Действие происходит вокруг момента? → Continuous.</div>
 </div>
-</div><div class="footer"><span>Grammar reference</span><span class="footer-page">18 / 20</span></div></section>
-<section class="sheet page-break" id="s18" data-order="18" data-slug="choice-tree" data-title="18. Дерево выбора помощника"><div class="content">
+<article class="card" data-topic="tense-review-context">
+<h3 class="blue">Как меняется смысл с одним и тем же глаголом</h3>
+<table>
+<tr><th>Что хочу сказать</th><th>Пример</th><th>Перевод</th></tr>
+<tr><td>Привычка</td><td><code>I work at home on Fridays.</code></td><td>По пятницам я работаю дома.</td></tr>
+<tr><td>Временно</td><td><code>I’m working at home this week.</code></td><td>На этой неделе я работаю дома.</td></tr>
+<tr><td>Завершённое событие</td><td><code>I worked at home yesterday.</code></td><td>Вчера я работал дома.</td></tr>
+<tr><td>Процесс в момент звонка</td><td><code>I was working when you called.</code></td><td>Я работал, когда ты позвонил.</td></tr>
+<tr><td>Опыт к настоящему моменту</td><td><code>I’ve worked at home before.</code></td><td>Мне уже доводилось работать дома.</td></tr>
+<tr><td>Решение сейчас</td><td><code>OK, I’ll work at home.</code></td><td>Хорошо, я поработаю дома.</td></tr>
+<tr><td>Заранее решил</td><td><code>I’m going to work at home tomorrow.</code></td><td>Завтра я собираюсь работать дома.</td></tr>
+</table>
+<div class="note"><strong>Проверка</strong> · <code>Did you work?</code> — Ты работал? После <code>did</code> нужна начальная форма <code>work</code>, не <s>worked</s>.</div>
+</article>
+</div><div class="footer"><span>Grammar reference</span><span class="footer-page">22 / 25</span></div></section>
+<section class="sheet page-break" id="s22" data-order="22" data-slug="choice-tree" data-title="22. Дерево выбора помощника"><div class="content">
 <div class="section-head">
-<h2>18. Дерево выбора помощника</h2>
-<p>Поставь вопрос к себе по шагам — и форма почти сама найдётся.</p>
+<h2>22. Дерево выбора помощника</h2>
+<p>Выбери помощника для вопроса и повтори его в кратком ответе.</p>
 </div>
 <div class="grid three">
 <div class="card">
@@ -2451,6 +2775,11 @@ td {
 </p>
 </div>
 </div>
+<div class="card" data-topic="helper-review">
+<h3>Как ответить кратко · § 4</h3>
+<div class="formula">Is it ready? → Yes, it is. · Did he call? → No, he didn’t. · Can we start? → Yes, we can.</div>
+<p>Готово? — Да. · Он звонил? — Нет. · Мы можем начать? — Да.</p>
+</div>
 <div class="callout">
 <h3>Финальная проверка формы</h3>
 <div class="check">
@@ -2477,10 +2806,10 @@ td {
 </div>
 </div>
 </div>
-</div><div class="footer"><span>Grammar reference</span><span class="footer-page">19 / 20</span></div></section>
-<section class="sheet page-break" id="s19" data-order="19" data-slug="compact-grammar" data-title="19. Компактная грамматика"><div class="content">
+</div><div class="footer"><span>Grammar reference</span><span class="footer-page">23 / 25</span></div></section>
+<section class="sheet page-break" id="s23" data-order="23" data-slug="compact-grammar" data-title="23. Компактная грамматика"><div class="content">
 <div class="section-head">
-<h2>19. Компактная грамматика</h2>
+<h2>23. Компактная грамматика</h2>
 <p>Все основные формулы на одном листе.</p>
 </div>
 <div class="compact-grid">
@@ -2578,7 +2907,56 @@ td {
 <code>fast/hard → fast/hard</code>
 </p>
 </div>
+<div class="compact-card">
+<h3>Местоимения · § 5</h3>
+<p><code>I → me → my → mine</code><br><code>my key</code> — мой ключ<br><code>It’s mine.</code> — Это моё.<br><code>Everyone is …</code> — ед. число</p>
 </div>
-</div><div class="footer"><span>Grammar reference</span><span class="footer-page">20 / 20</span></div></section>
+<div class="compact-card">
+<h3>Модальные · § 13</h3>
+<p><code>could</code> — умел<br><code>will be able to</code> — смогу<br><code>mustn’t</code> — нельзя<br><code>don’t have to</code> — необязательно</p>
+</div>
+<div class="compact-card">
+<h3>Количество · § 15, 18</h3>
+<p><code>a few</code> — несколько<br><code>a little</code> — немного<br><code>too big</code> — слишком большой<br><code>big enough</code> — достаточно большой</p>
+</div>
+</div>
+</div><div class="footer"><span>Grammar reference</span><span class="footer-page">24 / 25</span></div></section>
+<section class="sheet page-break" id="s24" data-order="24" data-slug="personal-reminders" data-title="24. Что я постоянно забываю"><div class="content">
+<div class="section-head">
+<h2>24. Что я постоянно забываю</h2>
+<p>Найди мысль слева и проверь выделенную часть формулы.</p>
+</div>
+<div class="card" data-topic="personal-patterns">
+<table>
+<tr><th>Хочу сказать</th><th>Формула</th><th>Пример</th><th>Перевод</th></tr>
+<tr><td>Зависит от</td><td><code>depends <b>on</b></code></td><td><span class="en">It depends on you.</span></td><td>Это зависит от тебя.</td></tr>
+<tr><td>Решил сделать</td><td><code>decided <b>to</b> + V1</code></td><td><span class="en">I decided to stay.</span></td><td>Я решил остаться.</td></tr>
+<tr><td>Хочу, чтобы ты…</td><td><code>want <b>you to</b> + V1</code></td><td><span class="en">I want you to help.</span></td><td>Я хочу, чтобы ты помог.</td></tr>
+<tr><td>Нужно сделать</td><td><code>need <b>to</b> + V1</code></td><td><span class="en">I need to go.</span></td><td>Мне нужно идти.</td></tr>
+<tr><td>Пришлось</td><td><code>had <b>to</b> + V1</code></td><td><span class="en">We had to wait.</span></td><td>Нам пришлось ждать.</td></tr>
+<tr><td>Устал от</td><td><code>be tired <b>of</b> + V-ing</code></td><td><span class="en">I’m tired of waiting.</span></td><td>Я устал ждать.</td></tr>
+<tr><td>Интересуюсь</td><td><code>be interested <b>in</b> + V-ing</code></td><td><span class="en">I’m interested in cooking.</span></td><td>Я интересуюсь кулинарией.</td></tr>
+<tr><td>Хорошо получается</td><td><code>be good <b>at</b> + V-ing</code></td><td><span class="en">I’m good at cooking.</span></td><td>Я хорошо готовлю.</td></tr>
+<tr><td>Жду с нетерпением</td><td><code>look forward <b>to</b> + V-ing</code></td><td><span class="en">I look forward to seeing you.</span></td><td>Я с нетерпением жду встречи с тобой.</td></tr>
+<tr><td>Предлагаю сделать</td><td><code>suggest + <b>V-ing</b></code></td><td><span class="en">I suggest walking.</span></td><td>Предлагаю пройтись.</td></tr>
+<tr><td>Пытаюсь сделать</td><td><code>try <b>to</b> + V1</code></td><td><span class="en">I’m trying to sleep.</span></td><td>Я пытаюсь уснуть.</td></tr>
+<tr><td>Один из</td><td><code>one <b>of</b> + мн. число</code></td><td><span class="en">One of my friends is here.</span></td><td>Один из моих друзей здесь.</td></tr>
+</table>
+</div>
+<div class="grid two">
+<div class="card">
+<h3 class="blue">От чего? Что сделать?</h3>
+<div class="formula">It depends on the price. → We decided to wait.</div>
+<p>Это зависит от цены. → Мы решили подождать.</p>
+<div class="note"><strong>Проверка</strong> · <code>depends on</code>, не <s>depends of</s>. Прошедшее время уже в <code>decided</code>, поэтому <code>to wait</code>, не <s>to waited</s>.</div>
+</div>
+<div class="card">
+<h3 class="gold">Почему после to бывает -ing?</h3>
+<div class="formula gold">I want to see you. → I look forward to seeing you.</div>
+<p>Я хочу тебя увидеть. → Я с нетерпением жду встречи с тобой.</p>
+<div class="note">После <code>want</code> ставь <code>to + V1</code>. В <code>look forward to</code> слово <code>to</code> — предлог. После него подходит существительное или <code>V-ing</code>.</div>
+</div>
+</div>
+</div><div class="footer"><span>Grammar reference</span><span class="footer-page">25 / 25</span></div></section>
 </body>
 </html>

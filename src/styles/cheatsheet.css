@@ -49,10 +49,65 @@ body {
   z-index:1
 }
 .cover {
-  min-height:184mm;
+  display:grid;
+  grid-template-columns:1fr 1.08fr;
+  gap:15mm;
+  align-items:stretch
+}
+.cover-intro {
   display:flex;
   flex-direction:column;
-  justify-content:space-between
+  align-items:flex-start
+}
+.cover-intro .eyebrow {
+  border-top:3px solid var(--sage);
+  padding-top:4mm
+}
+.cover-index .eyebrow,.page-link {
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline
+}
+.cover-index .eyebrow {
+  border-bottom:2px solid var(--sage);
+  padding-bottom:2mm
+}
+.page-link {
+  color:var(--ink);
+  text-decoration:none;
+  font:10pt/6.55mm var(--body);
+  border-bottom:1px solid var(--line)
+}
+.page-link b {
+  font:600 9pt var(--mono);
+  color:var(--sage)
+}
+.page-link:hover,.page-link:last-child {
+  color:var(--sage);
+  font-weight:700
+}
+.cover-reminder {
+  margin-top:auto;
+  width:100%;
+  padding:6mm;
+  background:var(--sage);
+  color:white;
+  text-decoration:none;
+  font-size:11pt
+}
+.cover-reminder span {
+  font:600 8pt var(--mono);
+  text-transform:uppercase;
+  letter-spacing:.1em
+}
+.cover-reminder strong {
+  display:block;
+  font:700 17pt var(--display);
+  margin:2mm 0
+}
+.cover-reminder b {
+  color:#ffe4a3;
+  text-decoration:underline
 }
 .eyebrow {
   font:600 8pt var(--mono);
@@ -64,9 +119,9 @@ h1,h2,h3 {
   margin:0
 }
 h1 {
-  font:700 36pt/1 var(--display);
+  font:700 43pt/1 var(--display);
   letter-spacing:-.04em;
-  margin-top:8mm
+  margin-top:12mm
 }
 h1 span {
   color:var(--coral)
@@ -103,36 +158,26 @@ p {
   margin:7mm 0
 }
 .cover-note {
-  border-left:4px solid var(--coral);
-  padding:4mm 5mm;
-  max-width:180mm;
-  background:#fffdf8aa
+  border-left:3px solid var(--coral);
+  padding:1mm 5mm;
+  font-size:10pt;
+  margin:3mm 0 8mm
 }
 .cover-note strong {
   display:block;
-  margin-bottom:2mm
+  margin-bottom:3mm;
+  color:var(--sage)
 }
-.map {
-  display:grid;
-  grid-template-columns:1.1fr .9fr;
-  gap:4mm;
-  margin-top:8mm
+.cover-note b {
+  display:inline-block;
+  min-width:36mm
 }
-.map-card,.card {
+.card {
   background:var(--card);
   border:1px solid var(--line);
   border-radius:9px
 }
-.map-card {
-  padding:4mm
-}
-.map-card b {
-  display:block;
-  color:var(--sage);
-  font-size:11pt;
-  margin-bottom:2mm
-}
-.map-card small,.mini,.ru {
+.mini,.ru {
   color:var(--muted)
 }
 .page-break {
@@ -376,7 +421,7 @@ li {
   box-shadow:none
 }
 .cover {
-  min-height:0;
+  grid-template-columns:1fr;
   gap:18mm
 }
 .footer {
@@ -609,4 +654,13 @@ td {
   margin:.7mm 0
 }
 
+}
+
+[data-topic="personal-patterns"] code b {
+  color:var(--sage);
+  text-decoration:underline;
+  text-underline-offset:2px
+}
+[data-topic="personal-patterns"] td {
+  padding:1.55mm 1mm
 }

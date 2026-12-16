@@ -72,6 +72,13 @@ for ($index = 0; $index -lt $sections.Count; $index++) {
     $section.Markup = $section.Markup.Replace('00 / 00', $page)
 }
 
+$pageIndex = for ($index = 1; $index -lt $total; $index++) {
+    $section = $sections[$index]
+    $label = $section.Title -replace '^\d+\.\s*', ''
+    '<a class="page-link" href="#{0}"><span>{1}</span><b>{2:00}</b></a>' -f $section.Id, [System.Net.WebUtility]::HtmlEncode($label), ($index + 1)
+}
+$sections[0].Markup = $sections[0].Markup.Replace('<!-- BUILD_PAGE_INDEX -->', ($pageIndex -join [Environment]::NewLine))
+
 $template = Read-Utf8 $templatePath
 $css = Read-Utf8 $stylesPath
 $markup = ($sections | ForEach-Object Markup) -join [Environment]::NewLine
@@ -98,6 +105,7 @@ if ($Pdf) {
         $arguments = @('--headless', '--disable-gpu', '--no-pdf-header-footer', "--user-data-dir=$tempRoot\profile", "--print-to-pdf=$pdfTemp", $htmlUri)
         $process = Start-Process -FilePath $chrome -ArgumentList $arguments -Wait -PassThru -NoNewWindow
         if ($process.ExitCode -ne 0 -or -not (Test-Path $pdfTemp)) { throw "Headless browser failed (exit code $($process.ExitCode))." }
+        & (Join-Path $PSScriptRoot 'validate.ps1') -PdfPath $pdfTemp
         Move-Item -LiteralPath $pdfTemp -Destination $outputPdfPath -Force
     } finally {
         if (Test-Path $tempRoot) { Remove-Item -LiteralPath $tempRoot -Recurse -Force -ErrorAction SilentlyContinue }
