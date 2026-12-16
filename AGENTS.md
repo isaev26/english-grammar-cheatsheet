@@ -25,25 +25,30 @@ D:\vsprojects\ChatExport_2026-08-21\src\sections\00-cover.html
 D:\vsprojects\ChatExport_2026-08-21\src\sections\01-sentence-frame.html
 D:\vsprojects\ChatExport_2026-08-21\src\sections\02-to-be.html
 D:\vsprojects\ChatExport_2026-08-21\src\sections\03-wh-questions.html
-D:\vsprojects\ChatExport_2026-08-21\src\sections\04-tenses.html
-D:\vsprojects\ChatExport_2026-08-21\src\sections\05-past-continuous.html
-D:\vsprojects\ChatExport_2026-08-21\src\sections\06-tense-signals.html
-D:\vsprojects\ChatExport_2026-08-21\src\sections\07-verb-forms.html
-D:\vsprojects\ChatExport_2026-08-21\src\sections\08-verb-ing.html
-D:\vsprojects\ChatExport_2026-08-21\src\sections\09-used-to-modals.html
-D:\vsprojects\ChatExport_2026-08-21\src\sections\10-articles.html
-D:\vsprojects\ChatExport_2026-08-21\src\sections\11-quantity.html
-D:\vsprojects\ChatExport_2026-08-21\src\sections\12-prepositions.html
-D:\vsprojects\ChatExport_2026-08-21\src\sections\13-verb-preposition-patterns.html
-D:\vsprojects\ChatExport_2026-08-21\src\sections\14-comparison.html
-D:\vsprojects\ChatExport_2026-08-21\src\sections\15-adverbs.html
-D:\vsprojects\ChatExport_2026-08-21\src\sections\16-additional-grammar.html
-D:\vsprojects\ChatExport_2026-08-21\src\sections\17-tenses-table.html
-D:\vsprojects\ChatExport_2026-08-21\src\sections\18-choice-tree.html
-D:\vsprojects\ChatExport_2026-08-21\src\sections\19-compact-grammar.html
+D:\vsprojects\ChatExport_2026-08-21\src\sections\04-questions-answers.html
+D:\vsprojects\ChatExport_2026-08-21\src\sections\05-pronouns.html
+D:\vsprojects\ChatExport_2026-08-21\src\sections\06-tenses.html
+D:\vsprojects\ChatExport_2026-08-21\src\sections\07-past-continuous.html
+D:\vsprojects\ChatExport_2026-08-21\src\sections\08-tense-signals.html
+D:\vsprojects\ChatExport_2026-08-21\src\sections\09-verb-forms.html
+D:\vsprojects\ChatExport_2026-08-21\src\sections\10-verb-ing.html
+D:\vsprojects\ChatExport_2026-08-21\src\sections\11-verb-patterns.html
+D:\vsprojects\ChatExport_2026-08-21\src\sections\12-used-to-modals.html
+D:\vsprojects\ChatExport_2026-08-21\src\sections\13-ability-obligation.html
+D:\vsprojects\ChatExport_2026-08-21\src\sections\14-articles.html
+D:\vsprojects\ChatExport_2026-08-21\src\sections\15-quantity.html
+D:\vsprojects\ChatExport_2026-08-21\src\sections\16-prepositions.html
+D:\vsprojects\ChatExport_2026-08-21\src\sections\17-verb-preposition-patterns.html
+D:\vsprojects\ChatExport_2026-08-21\src\sections\18-comparison.html
+D:\vsprojects\ChatExport_2026-08-21\src\sections\19-adverbs.html
+D:\vsprojects\ChatExport_2026-08-21\src\sections\20-additional-grammar.html
+D:\vsprojects\ChatExport_2026-08-21\src\sections\21-tenses-table.html
+D:\vsprojects\ChatExport_2026-08-21\src\sections\22-choice-tree.html
+D:\vsprojects\ChatExport_2026-08-21\src\sections\23-compact-grammar.html
+D:\vsprojects\ChatExport_2026-08-21\src\sections\24-personal-reminders.html
 ```
 
-Section order: sentence basics and questions (1–3) → verbs (4–9) → nouns and prepositions (10–13) → description (14–16) → review pages (17–19). Keep review pages at the end; place a new topic next to related topics, not after the review pages.
+Section order: sentence basics, questions, and pronouns (1–5) → verbs (6–13) → nouns and prepositions (14–17) → description and other grammar (18–20) → review pages (21–24). Keep review pages at the end; place a new topic next to related topics, not after the review pages.
 
 Build and validation scripts:
 
@@ -128,6 +133,13 @@ Only the following topics are allowed:
 - verb forms `V1 / V2 / V3 / V-ing` and irregular verbs;
 - articles, `some / any / much / many`;
 - `there is / there are`;
+- quantifiers for a group (`all / most / some / none of`, `both`, `one of`, `three out of five`), noun plurals;
+- personal, object, and possessive pronouns, `something / nobody / everyone`, `every / all`;
+- subject and object questions with `who`, `how long / far / often`, short answers;
+- verbs with two objects, `want / tell + object + to V1`, `to + V1` for purpose;
+- `can / could / be able to`, `have to / don't have to / mustn't`, offering help;
+- verb/adjective + preposition patterns;
+- `too / either`, `too / enough`;
 - `this / that / these / those`, `here / there`;
 - `how much / how many`;
 - prepositions of time and movement;
@@ -146,7 +158,7 @@ Only the following topics are allowed:
 
 ### `used to` rule
 
-The complete standalone `used to` block exists only in `src\sections\09-used-to-modals.html`. Other sections may contain only short cross-references without repeating the rule.
+The complete standalone `used to` block exists only in `src\sections\12-used-to-modals.html`. Other sections may contain only short cross-references without repeating the rule.
 
 ## 5. Forbidden content and resources
 
@@ -164,7 +176,7 @@ Before finishing, check both the generated HTML and the final PDF.
 
 Text must be concise, practical, and suitable for A1–A2 learners. The preferred block order is: rule → formula → 2–4 examples → common mistake or limitation.
 
-CSS is stored in `src\styles\cheatsheet.css`. Do not change global dimensions or print rules for a single topic. For overflow, use a local section class and be especially careful with sections 7 (`verb-forms`) and 10 (`articles`): they are nearly full. Add `dense-print` to a section's own `<section>` class when it needs the compact three-column layout.
+CSS is stored in `src\styles\cheatsheet.css`. Do not change global dimensions or print rules for a single topic. For overflow, use a local section class and be especially careful with sections 9 (`verb-forms`), 12 (`used-to-modals`), 14 (`articles`), 15 (`quantity`), and 17 (`verb-preposition-patterns`): they are nearly full. Add `dense-print` to a section's own `<section>` class when it needs the compact three-column layout.
 
 Preserve:
 
@@ -204,13 +216,13 @@ If a source image is unreadable or ambiguous, do not guess its contents; ask for
 `tools\validate.ps1` must check:
 
 - that the final HTML exists and is not empty;
-- 20 sections, 19 numbered `h2` headings, and one footer for each section;
-- unique IDs, correct order, and the presence of sections `s1`–`s19`;
+- 25 sections (cover + 24), 24 numbered `h2` headings, 24 table-of-contents links, and one footer for each section;
+- unique IDs, correct order, and the presence of sections `s1`–`s24`;
 - no images or SVG;
 - no `@import`, external URLs, or debugging code;
 - no standalone `used to` rule in the prepositions section (`data-slug="prepositions"`);
 - the presence of a valid PDF with a correct PDF header;
-- PDF page objects and a text layer;
+- PDF page objects (exactly one page per section) and a text layer;
 - no forbidden words or topics in the PDF.
 
 Validation must fail for any required-condition violation. Do not hide build or validation errors.

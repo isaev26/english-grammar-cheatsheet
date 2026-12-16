@@ -9,17 +9,19 @@ Personal English grammar reference for A1–A2 learners. The cheatsheet uses sho
 - `will` and `be going to`;
 - Past Simple speaking mode for completed stories;
 - `to be`, `there is / there are`, and subject–verb agreement;
-- articles, `some / any`, `much / many`, and `how much / how many`;
+- pronouns, subject/object questions, and short answers;
+- articles, `some / any`, `much / many`, `how much / how many`, and group quantifiers;
 - `this / that / these / those` and `here / there`;
 - time and movement prepositions;
 - movement adverbs;
-- `used to` and modal verbs;
+- `used to`, modal verbs, ability and obligation;
+- verb patterns and verb/adjective + preposition;
 - comparative and superlative adjectives;
 - `like / love / hate + V-ing` and common `-ing`/`to` patterns;
 - adverbs of frequency and manner;
-- compact tense tables and a form-selection checklist.
+- compact tense tables, a form-selection checklist, and personal reminders.
 
-The current PDF contains 20 A4 landscape pages, including the cover.
+The current PDF contains 25 A4 landscape pages, including the cover.
 
 ## Project structure
 
